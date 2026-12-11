@@ -22,9 +22,32 @@ function CreateNote({onAddNote
             setReminder(null);
         }
     },[editingNote]);
-    function handleAdd(){onAddNote(title,description,reminder);setTitle("");setDescription("");setReminder(null);} 
-    return(
+    function handleUpdate(){if(!title.trim() && ! description.trim())
+      {alert("Please enter a title or description for the note.");
+        return;}
+    if(reminder && new Date(reminder) < new Date())
+      {alert("Please select a future date and time for the reminder.");
+        return;
+      }
+      if(editingNote){onUpdateNote(editingNote.id,title,description,reminder);
+      }
+      }
 
+    function handleAdd(){
+      if(!title.trim() && !description.trim()){
+        alert("Please enter a title or description for the note.");
+        return;
+      }
+      if(reminder && new Date(reminder) < new Date()){
+        alert("Please select a future date and time for the reminder.");
+        return;
+      }
+        onAddNote(title,description,reminder);
+        setTitle("");
+        setDescription("");
+        setReminder(null);
+    }
+    return(
 
 <section className="create-note">
       {/*Note title*/}
@@ -47,12 +70,13 @@ function CreateNote({onAddNote
       type="datetime-local"
         className="note-reminder"
         value={reminder || ""}
+        min={new Date(Date.now()-new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16)}
         onChange={(e) => setReminder(e.target.value || null)}
       />
       {/*Note actions*/}
       <div className="note-actions">
         {editingNote ? (
-          <button onClick={()=>onUpdateNote(editingNote.id,title,description,reminder)}>Update Note</button>
+          <button onClick={handleUpdate}>Update Note</button>
         ):(
           <button onClick={handleAdd}>Add Note</button>
         )}
@@ -62,5 +86,6 @@ function CreateNote({onAddNote
       </div>
     </section>
     );
-}
+
+    }
 export default CreateNote;

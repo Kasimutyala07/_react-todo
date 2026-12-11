@@ -182,3 +182,17 @@
     border-right-color: var(--border);
   }
 }
+.note-card-color-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.color-option {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 1px solid #999;
+  cursor: pointer;
+}

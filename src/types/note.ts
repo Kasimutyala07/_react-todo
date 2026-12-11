@@ -5,4 +5,5 @@ export interface Note {
   archived: boolean;
   color: string;
   reminder: string | null;
+  trashed: boolean;
 }

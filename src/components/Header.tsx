@@ -1,4 +1,9 @@
-function Header() {
+interface HeaderProps {
+  onSearch: (value: string) => void;
+  onSettings: () => void;
+}
+
+function Header({ onSearch, onSettings }: HeaderProps) {
   return (
 <header className="header">
       {/* Search bar*/}
@@ -7,12 +12,12 @@ function Header() {
         <input
         type="text"
         placeholder="search your notes..."
+        onChange={(e) => onSearch(e.target.value)}
         />
       </div>
       {/*header action*/}
       <div className="header-actions">
-        <button>reload</button>
-        <button> settings</button>
+        <button onClick={onSettings}> settings</button>
         <button>my profile</button>
       </div>
       </header>
